@@ -15,12 +15,14 @@ Item {
   property var pluginRegistry: null
   property string omarchyPath: Quickshell.env("OMARCHY_PATH")
 
-  readonly property string pluginDir:
-    manifest && manifest.__sourceDir ? String(manifest.__sourceDir) : ""
   // One helper, two modes: it fetches the catalog and it reads the cache back.
   // Where that cache lives is its business, not the shell's — it resolves the
   // path itself so the checks and the open happen in the same place.
-  readonly property string helper: pluginDir ? pluginDir + "/bin/omasift-fetch" : ""
+  //
+  // Resolved against this file, not the manifest: the host hands third-party
+  // plugins a manifest with __sourceDir stripped, so that route is always "".
+  readonly property string helper:
+    String(Qt.resolvedUrl("bin/omasift-fetch")).replace(/^file:\/\//, "")
 
   // Seconds of grace before the guard starts escalating. The helper enforces
   // its own end-to-end deadline and a SIGALRM backstop, so these only have to
