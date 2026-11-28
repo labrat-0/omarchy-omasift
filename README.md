@@ -1,8 +1,19 @@
 <div align="center">
 
+<a href="https://ratlabs.tech"><img src="https://raw.githubusercontent.com/labrat-0/omarchy-omasift/main/.github/ratlabs-banner.svg" alt="RatLabs · OmaSift" width="100%"></a>
+
+![qml](https://img.shields.io/badge/qml-quickshell-39d353?style=for-the-badge&labelColor=000000&color=0b130c&logo=qt&logoColor=39d353)
+![omarchy](https://img.shields.io/badge/omarchy-marketplace-39d353?style=for-the-badge&labelColor=000000&color=0b130c)
+![license](https://img.shields.io/badge/license-MIT-39d353?style=for-the-badge&labelColor=000000&color=0b130c)
+[![ratlabs](https://img.shields.io/badge/ratlabs-lab-39d353?style=for-the-badge&labelColor=000000&color=0b130c)](https://ratlabs.tech)
+
+</div>
+
+<div align="center">
+
 ![OmaSift](assets/banner.png)
 
-**Search the Omarchy plugin marketplace from your shell — and see what has actually been reviewed before you install it.**
+**Search the Omarchy plugin marketplace from your shell, and see what has actually been reviewed before you install it.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-3DDC84.svg)](LICENSE)
 ![Omarchy Quattro](https://img.shields.io/badge/Omarchy-Quattro-2BB673)
@@ -19,7 +30,7 @@ either *verified* or *unverified*.
 
 That single word hides something. A listing is verified at one commit.
 `omarchy plugin add` clones whatever upstream `HEAD` is **now**. When those
-differ, the marketplace quietly downgrades the badge to unverified — putting
+differ, the marketplace quietly downgrades the badge to unverified, putting
 two very different situations under the same label:
 
 | | | Today |
@@ -53,8 +64,8 @@ this sentence. One line per result: index, name, stars, review state.
 
 OmaSift reads as an instrument, not a store: a bracket wordmark, a bit-run for a
 rule, zero-padded row indices, and `[VERIFIED]` / `[MOVED]` / `[UNREVIEWED]` as
-badges rather than prose. Three colours carry the whole model — neon for
-reviewed, amber for reviewed-then-moved, steel for never-looked-at — and they
+badges rather than prose. Three colours carry the whole model, neon for
+reviewed, amber for reviewed-then-moved, steel for never-looked-at, and they
 are the same three dots in the logo.
 
 Amber and steel are deliberate. The marketplace is explicit that unverified
@@ -84,7 +95,7 @@ omarchy-shell shell toggle io.github.labrat-0.omasift '{}'
 | <kbd>↑</kbd> <kbd>↓</kbd> | move · <kbd>PgUp</kbd>/<kbd>PgDn</kbd> jump · <kbd>Home</kbd>/<kbd>End</kbd> ends |
 | <kbd>Tab</kbd> | cycle review state (<kbd>Shift</kbd>+<kbd>Tab</kbd> back) |
 | <kbd>←</kbd> <kbd>→</kbd> | cycle category |
-| <kbd>F2</kbd> | cycle sort — stars (default), relevance, updated, added, name |
+| <kbd>F2</kbd> | cycle sort, stars (default), relevance, updated, added, name |
 | <kbd>Enter</kbd> | copy the install command |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd> | copy the repo URL |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | open the repo in a browser |
@@ -93,7 +104,7 @@ omarchy-shell shell toggle io.github.labrat-0.omasift '{}'
 
 Every letter you press goes into the search box, so the filters use keys you
 cannot type: <kbd>Tab</kbd>, the arrows, and the function keys. No modifier
-chords. The footer chips are buttons too — left-click steps forward,
+chords. The footer chips are buttons too, left-click steps forward,
 right-click steps back.
 
 ## It copies. It does not install.
@@ -103,7 +114,7 @@ right-click steps back.
 `omarchy plugin add` already does that job properly: it warns you, shows you the
 source, and lands the plugin disabled so you can read it before enabling. A
 browser that shelled out to a package manager would have to declare the
-`installer` and `package-manager` capabilities — the same capabilities this
+`installer` and `package-manager` capabilities, the same capabilities this
 plugin exists to help you notice in *other* people's code.
 
 ## Security
@@ -111,8 +122,7 @@ plugin exists to help you notice in *other* people's code.
 Plugins run unsandboxed inside `omarchy-shell`, so it is fair to ask what this
 one does:
 
-- **No shell strings are ever composed.** The only two commands it runs —
-  `wl-copy` and `xdg-open` — go through `Util.execArgv`, which passes arguments
+- **No shell strings are ever composed.** The only two commands it runs, `wl-copy` and `xdg-open`, go through `Util.execArgv`, which passes arguments
   as positional parameters so catalog text stays literal. Both are also length
   capped at the call site.
 - **The download is data, never code.** `bin/omasift-fetch` is pure Python: no
@@ -133,7 +143,7 @@ one does:
   parses the cache, because a file on disk is no more trusted than the wire.
 - **URLs are canonicalised, not prefix-tested.** A repo link has to parse to
   `https://github.com/<owner>/<name>` on the default port with no credentials,
-  query, or extra path segments — checked when the catalog is reduced, and
+  query, or extra path segments, checked when the catalog is reduced, and
   again immediately before `xdg-open`.
 - **The cache is written and read through a verified descriptor.** The helper
   walks to its state directory component by component with `O_NOFOLLOW`,
@@ -167,7 +177,7 @@ Set per bar-widget instance in `shell.json`, or through Setup › Plugins.
 `bin/omasift-fetch` downloads the marketplace's published `site/catalog.json`
 (~5 MB), reduces it to the ~1.4 MB the UI needs, and publishes it atomically to
 `$XDG_STATE_HOME/omasift/catalog.json`, owner-readable. The shell only ever
-parses the reduced file — a 5 MB JSON parse does not belong in the process that
+parses the reduced file, a 5 MB JSON parse does not belong in the process that
 draws your desktop.
 
 The same helper reads it back (`omasift-fetch --read`). The shell does not open
@@ -208,7 +218,17 @@ Run `bin/omasift-doctor` to check them.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 Counts in this README were taken from the marketplace catalog on 2026-08-31 and
 drift as listings are added and reviewed.
+
+---
+
+<div align="center">
+
+<a href="https://github.com/labrat-0"><img src="https://raw.githubusercontent.com/labrat-0/omarchy-omasift/main/.github/ratlabs-footer.svg" alt="Accept without arrogance, let go without struggle. Marcus Aurelius" width="100%"></a>
+
+<sub>Built by <a href="https://github.com/labrat-0">Mick Donahue</a> at <a href="https://ratlabs.tech">RatLabs</a> · <a href="https://mickdonahue.io">write-ups</a></sub>
+
+</div>
