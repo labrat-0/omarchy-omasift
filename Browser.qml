@@ -3,6 +3,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Catalog.js" as Catalog
 
@@ -45,25 +46,25 @@ Item {
   // wants the desktop to look like one thing.
   readonly property bool lab: !root.service || root.service.palette !== "shell"
 
-  property color background: lab ? "#0A0C0F" : Color.menu.background
-  property color surface:    lab ? "#0E1116" : Util.alpha(Color.menu.border, 0.10)
-  property color foreground: lab ? "#E6EDF3" : Color.menu.text
-  property color dim:        lab ? "#6B7785" : Util.alpha(Color.menu.text, 0.55)
-  property color neon:       lab ? "#00FF9C" : Color.accent
-  property color borderColor: lab ? "#1C2128" : Color.menu.border
+  property color background: lab ? "#0A0C0F" : Commons.Color.menu.background
+  property color surface:    lab ? "#0E1116" : Util.alpha(Commons.Color.menu.border, 0.10)
+  property color foreground: lab ? "#E6EDF3" : Commons.Color.menu.text
+  property color dim:        lab ? "#6B7785" : Util.alpha(Commons.Color.menu.text, 0.55)
+  property color neon:       lab ? "#00FF9C" : Commons.Color.accent
+  property color borderColor: lab ? "#1C2128" : Commons.Color.menu.border
   // Border.flat builds the {color, widths, gradient} shape BorderSurface reads.
   // A hand-rolled {color, width} has no `widths`, so every side measures 0 and
   // the surface renders as nothing at all.
   property var borderSpec: lab
     ? Border.flat(root.neon, Math.max(1, Style.space(1)))
     : Border.surfaceSpec("menu", "border", borderColor, Math.max(1, Style.space(2)))
-  property color scrim: lab ? "#CC000000" : Color.menu.scrim
-  property color selectedBackground: lab ? "#16202A" : Color.menu.selectedBackground
-  property color selectedText: lab ? "#E6EDF3" : Color.menu.selectedText
+  property color scrim: lab ? "#CC000000" : Commons.Color.menu.scrim
+  property color selectedBackground: lab ? "#16202A" : Commons.Color.menu.selectedBackground
+  property color selectedText: lab ? "#E6EDF3" : Commons.Color.menu.selectedText
 
-  readonly property color cVerified:   lab ? "#00FF9C" : Color.accent
-  readonly property color cMoved:      lab ? "#FFB020" : Color.foreground
-  readonly property color cUnreviewed: lab ? "#8B9BB4" : Color.urgent
+  readonly property color cVerified:   lab ? "#00FF9C" : Commons.Color.accent
+  readonly property color cMoved:      lab ? "#FFB020" : Commons.Color.foreground
+  readonly property color cUnreviewed: lab ? "#8B9BB4" : Commons.Color.urgent
   readonly property color cBuiltin:    root.dim
   readonly property int cornerRadius: Style.cornerRadius
   property string fontFamily: Style.font.menuFamily
